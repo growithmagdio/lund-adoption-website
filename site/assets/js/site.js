@@ -58,7 +58,7 @@
   });
 
   // ---- reveal on view ----
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -4% 0px'});
   $$('.rv').forEach(el => io.observe(el));
 
   const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
@@ -68,11 +68,12 @@
   // ---- Lenis smooth scroll bridged to ScrollTrigger ----
   let lenis = null;
   if (typeof Lenis !== 'undefined') {
-    lenis = new Lenis({lerp: 0.1, smoothWheel: true});
+    lenis = new Lenis({lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true});
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  const scrubVal = lenis ? true : 0.35;
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'); if (id.length < 2) return;
     const el = document.querySelector(id); if (!el) return;
@@ -83,45 +84,81 @@
 
   // ---- home hero ----
   if ($('.hero')) {
-    gsap.from('.hero h1 .line > span', {yPercent: 110, duration: 1.3, ease: 'power4.out', stagger: .09, delay: .15});
-    gsap.from('.hero .pill, .hero .sub, .hero .ctas, .hero .proof', {y: 24, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .08, delay: .55});
-    gsap.to('.hero-media', {yPercent: 18, scale: 1.05, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
-    gsap.to('.hero-inner', {opacity: 0, y: -60, ease: 'none', scrollTrigger: {trigger: '.hero', start: '20% top', end: '80% top', scrub: true}});
+    gsap.from('.hero h1 .line > span', {yPercent: 110, duration: 1.2, ease: 'power4.out', stagger: .09, delay: .1, force3D: true});
+    gsap.from('.hero .pill, .hero .sub, .hero .ctas, .hero .proof', {y: 22, opacity: 0, duration: 1.0, ease: 'power3.out', stagger: .07, delay: .4, force3D: true});
+    gsap.to('.hero-media', {yPercent: 16, scale: 1.04, ease: 'none', force3D: true, scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: scrubVal}});
+    gsap.to('.hero-inner', {opacity: 0, y: -50, ease: 'none', force3D: true, scrollTrigger: {trigger: '.hero', start: '20% top', end: '80% top', scrub: scrubVal}});
   }
 
   // ---- inner page hero ----
   if ($('.phero')) {
-    gsap.from('.phero .crumbs, .phero .eyebrow, .phero h1, .phero .sub, .phero .ctas', {y: 30, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .08, delay: .1});
-    gsap.to('.phero-media', {yPercent: 14, ease: 'none', scrollTrigger: {trigger: '.phero', start: 'top top', end: 'bottom top', scrub: true}});
+    gsap.from('.phero .crumbs, .phero .eyebrow, .phero h1, .phero .sub, .phero .ctas', {y: 26, opacity: 0, duration: 1.0, ease: 'power3.out', stagger: .07, delay: .08, force3D: true});
+    gsap.to('.phero-media', {yPercent: 12, ease: 'none', force3D: true, scrollTrigger: {trigger: '.phero', start: 'top top', end: 'bottom top', scrub: scrubVal}});
   }
 
-  // ---- story: scroll-scrubbed video with throttled seeks (home) ----
+  // ---- hero video pause offscreen ----
+  const hv = $('#heroVideo');
+  if (hv && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) hv.play().catch(() => {});
+      else hv.pause();
+    }, {threshold: 0.05}).observe(hv);
+  }
+
+  // ---- story: lazy-loaded scroll-scrubbed video with throttled seeks (home) ----
   const sv = $('#storyVideo');
-  if (sv) {
+  const storyEl = $('.story');
+  if (sv && storyEl) {
     const beats = $$('.beat'), bars = $$('.progress b');
-    let target = 0, smooth = 0, lastSeek = 0;
+    let target = 0, smooth = 0, lastSeek = 0, storyActive = false, storyLoaded = false;
     const setBeat = p => {
       const idx = p < .34 ? 0 : p < .68 ? 1 : 2;
       beats.forEach((b, i) => b.classList.toggle('on', i === idx && p > .02));
       bars.forEach((b, i) => gsap.set(b, {scaleY: Math.min(1, Math.max(0, (p - i / 3) * 3))}));
     };
+    const loadStoryVideo = () => {
+      if (storyLoaded) return;
+      storyLoaded = true;
+      const conn = navigator.connection;
+      if (conn && conn.saveData) return;
+      const src = mobile ? sv.dataset.srcM : sv.dataset.src;
+      if (!src) return;
+      sv.src = src;
+      sv.addEventListener('loadedmetadata', () => { try { sv.pause(); } catch (e) {} }, {once: true});
+      sv.addEventListener('error', () => {
+        if (sv.dataset.cdn && sv.src.indexOf(sv.dataset.cdn) < 0) { sv.src = sv.dataset.cdn; sv.load(); }
+      }, {once: true});
+      sv.load();
+    };
+    if ('IntersectionObserver' in window) {
+      const svLoader = new IntersectionObserver(es => {
+        if (es[0].isIntersecting) { loadStoryVideo(); svLoader.disconnect(); }
+      }, {rootMargin: '900px 0px'});
+      svLoader.observe(storyEl);
+      new IntersectionObserver(es => { storyActive = es[0].isIntersecting; }, {rootMargin: '250px 0px'}).observe(storyEl);
+    } else {
+      loadStoryVideo();
+      storyActive = true;
+    }
     ScrollTrigger.create({trigger: '.story', start: 'top top', end: 'bottom bottom', onUpdate: s => { target = s.progress; setBeat(s.progress); }});
     sv.style.opacity = 0; sv.style.transition = 'opacity .6s';
     sv.addEventListener('loadeddata', () => sv.style.opacity = 1);
     gsap.ticker.add(() => {
+      if (!storyActive) return;
       try {
-        smooth += (target - smooth) * 0.08;
+        const dt = Math.min(2.5, gsap.ticker.deltaRatio(60));
+        smooth += (target - smooth) * (1 - Math.pow(0.88, dt));
         const now = performance.now();
-        if (sv.readyState >= 2 && sv.duration && now - lastSeek > 41.67) {
+        if (sv.readyState >= 2 && sv.duration && !sv.seeking && now - lastSeek > 18) {
           const t = smooth * (sv.duration - 0.05);
-          if (Math.abs(t - sv.currentTime) > 0.04) { sv.currentTime = t; lastSeek = now; }
+          if (Math.abs(t - sv.currentTime) > 0.025) { sv.currentTime = t; lastSeek = now; }
         }
       } catch (e) {}
     });
   }
 
   // ---- image parallax ----
-  $$('.px').forEach(img => gsap.fromTo(img, {yPercent: -8}, {yPercent: 8, ease: 'none', scrollTrigger: {trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
+  $$('.px').forEach(img => gsap.fromTo(img, {yPercent: -8}, {yPercent: 8, ease: 'none', force3D: true, scrollTrigger: {trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: scrubVal}}));
 
   // ---- stat counters ----
   $$('.stat b[data-to]').forEach(el => {

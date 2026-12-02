@@ -6,11 +6,22 @@ TOLL = '<a href="tel:+18006391741">(800) 639-1741</a>'
 DONATE = "https://lundvt.org/give/"
 
 
-def img(name, alt="", cls="", lazy=True, extra=""):
+def _img_stem(name):
+    return name.rsplit(".", 1)[0]
+
+
+def img(name, alt="", cls="", lazy=True, extra="", sizes="(max-width: 760px) 96vw, 50vw"):
     src = IMAGES[name]
-    l = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
+    stem = _img_stem(name)
+    is_team = name.startswith("team/")
+    is_logo = name == "united-way.png"
+    l = ' loading="lazy" decoding="async"' if lazy else ' decoding="async" fetchpriority="high"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="assets/img/{name}" data-cdn="{src}" alt="{alt}"{l}{extra}>'
+    if is_team or is_logo:
+        return f'<img{c} src="assets/img/{stem}.webp" data-cdn="{src}" alt="{alt}"{l}{extra}>'
+    srcset = f'assets/img/{stem}-m.webp 760w, assets/img/{stem}.webp 1600w'
+    return (f'<img{c} src="assets/img/{stem}.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'data-cdn="{src}" alt="{alt}"{l}{extra}>')
 
 
 def video_sources(name):
@@ -99,10 +110,9 @@ def nav_html():
             mobile += [f'<a class="mm-small" href="{h}">{t}</a>' for t, h in sub]
     mobile.append('<a class="mm-big" href="contact.html">Contact</a>')
     return f'''
-<div class="announce">Save the date: Lund by the Lake returns May 6, 2027 at Hula, Burlington.<a href="https://givebutter.com/lundbythelake" target="_blank" rel="noopener">RSVP and donate →</a></div>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Lund home">Lund <small>Since 1890</small></a>
+    <a href="index.html" class="logo" aria-label="Lund home">{LOGO_IMG}</a>
     <ul class="navlist">{"".join(items)}</ul>
     <div class="nav-cta">
       <a class="help" href="tel:+18028647467">(802) 864-7467</a>
@@ -112,18 +122,21 @@ def nav_html():
   </div>
 </header>
 <div class="mobile-menu" id="mm" aria-hidden="true">
-  <div class="top"><a href="index.html" class="logo">Lund</a><button class="burger close" id="mmClose" aria-label="Close menu"><span></span><span></span></button></div>
+  <div class="top"><a href="index.html" class="logo" aria-label="Lund home">{LOGO_IMG}</a><button class="burger close" id="mmClose" aria-label="Close menu"><span></span><span></span></button></div>
   <nav>{"".join(mobile)}</nav>
   <div class="mm-foot">{btn("Donate now", DONATE)}<a class="mm-phone" href="tel:+18028647467">(802) 864-7467</a></div>
 </div>'''
 
+
+LOGO_IMG = '<img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" decoding="async">'
+LOGO_IMG_LAZY = '<img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" loading="lazy" decoding="async">'
 
 FOOTER = f'''
 <footer>
   <div class="wrap">
     <div class="f-top">
       <div>
-        <a class="logo" href="index.html">Lund</a>
+        <a class="logo" href="index.html" aria-label="Lund home">{LOGO_IMG_LAZY}</a>
         <p>Strengthening families so children can thrive. Hope, opportunity and family, since 1890.</p>
         <div class="socials">
           <a href="https://www.facebook.com/LundVT/" target="_blank" rel="noopener">Facebook</a>
@@ -178,13 +191,19 @@ FOOTER = f'''
 
 HEAD_FALLBACK = """<script>document.documentElement.classList.add('js');
 /* Media loads from /assets first; if a file has not been downloaded yet it falls back to its hosted copy. */
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.cdn&&t.src.indexOf(t.dataset.cdn)<0){t.src=t.dataset.cdn}},true);
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.cdn&&t.src.indexOf(t.dataset.cdn)<0){t.removeAttribute('srcset');t.src=t.dataset.cdn}},true);
 </script>"""
 
 
 def layout(slug, title, desc, body, home=False, og="hero-lake.png"):
     full_title = title if home else f"{title} | Lund"
     url = "index.html" if slug == "index" else f"{slug}.html"
+    hero_stem = _img_stem(og)
+    preload = (
+        f'<link rel="preload" as="image" href="assets/img/{hero_stem}.webp" '
+        f'imagesrcset="assets/img/{hero_stem}-m.webp 760w, assets/img/{hero_stem}.webp 1600w" '
+        f'imagesizes="100vw" fetchpriority="high">'
+    )
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -201,6 +220,7 @@ def layout(slug, title, desc, body, home=False, og="hero-lake.png"):
 <link rel="icon" href="https://lundvt.org/wordpress/wp-content/uploads/2015/09/cropped-favicon1-270x270.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{preload}
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 {HEAD_FALLBACK}
@@ -212,9 +232,9 @@ def layout(slug, title, desc, body, home=False, og="hero-lake.png"):
 {body}
 </main>
 {FOOTER}
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
@@ -227,7 +247,7 @@ def phero(eyebrow, title, lede, image, crumbs, ctas="", alt=""):
         f'<span>/</span><a href="{h}">{t}</a>' if h else f'<span>/</span><b>{t}</b>' for t, h in crumbs)
     return f'''
 <section class="phero">
-  <div class="phero-media">{img(image, alt, lazy=False)}</div>
+  <div class="phero-media">{img(image, alt, lazy=False, sizes="100vw")}</div>
   <div class="wrap phero-inner">
     <nav class="crumbs" aria-label="Breadcrumb">{crumb}</nav>
     <span class="eyebrow">{eyebrow}</span>
@@ -311,7 +331,7 @@ def related(items, title="Keep exploring"):
 
 def cta_band(title, text, buttons, image="farmhouse.png"):
     return f'''<section class="pad" style="padding-top:0"><div class="wrap"><div class="cta-final rv">
-  {img(image)}
+  {img(image, sizes="100vw")}
   <h2>{title}</h2>
   <p>{text}</p>
   <div class="ctas center">{buttons}</div>

@@ -14,20 +14,20 @@
 <link rel="icon" href="https://lundvt.org/wordpress/wp-content/uploads/2015/09/cropped-favicon1-270x270.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-lake.webp" imagesrcset="assets/img/hero-lake-m.webp 760w, assets/img/hero-lake.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js');
 /* Media loads from /assets first; if a file has not been downloaded yet it falls back to its hosted copy. */
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.cdn&&t.src.indexOf(t.dataset.cdn)<0){t.src=t.dataset.cdn}},true);
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.cdn&&t.src.indexOf(t.dataset.cdn)<0){t.removeAttribute('srcset');t.src=t.dataset.cdn}},true);
 </script>
 </head>
 <body class="home" data-page="index">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="announce">Save the date: Lund by the Lake returns May 6, 2027 at Hula, Burlington.<a href="https://givebutter.com/lundbythelake" target="_blank" rel="noopener">RSVP and donate →</a></div>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Lund home">Lund <small>Since 1890</small></a>
+    <a href="index.html" class="logo" aria-label="Lund home"><img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" decoding="async"></a>
     <ul class="navlist"><li class="dd"><button class="ddbtn" aria-expanded="false">Get help<i></i></button><div class="menu"><a href="pregnant.html">Pregnant and need help?</a><a href="parents.html">Parents seeking help</a><a href="adoption.html">Looking to adopt?</a><a href="family-resources.html">Family resources</a></div></li><li class="dd"><button class="ddbtn" aria-expanded="false">Programs<i></i></button><div class="menu mega"><div class="mcol"><a class="mhead" href="adoption.html">Adoption <span class="arr">→</span></a><a href="private-adoption.html">Private Adoption</a><a href="older-child-adoption.html">Older Child Adoption</a><a href="options-counseling.html">Options Counseling</a><a href="ongoing-support.html">Ongoing Support</a><a href="discovering-your-roots.html">Discovering Your Roots</a></div><div class="mcol"><a class="mhead" href="family-services.html">Child &amp; Family Services <span class="arr">→</span></a><a href="early-education.html">Early Childhood Education</a><a href="home-visits.html">Home Visits</a><a href="kids-a-part.html">Kids-A-Part</a><a href="supervised-visitation.html">Supervised Visitation</a><a href="family-resources.html">Family Resources</a><a href="first-steps.html">First Steps</a></div><div class="mcol"><a class="mhead" href="treatment.html">Treatment <span class="arr">→</span></a><a href="residential.html">Residential Program</a><a href="outpatient.html">Outpatient Treatment</a><a href="regional-partnership.html">Regional Partnership Program</a></div></div></li><li class="dd"><button class="ddbtn" aria-expanded="false">About<i></i></button><div class="menu"><a href="about.html">Mission &amp; history</a><a href="leadership.html">Leadership</a><a href="news.html">News</a><a href="careers.html">Careers</a></div></li><li class="dd"><button class="ddbtn" aria-expanded="false">Give<i></i></button><div class="menu"><a href="give.html">Ways to give</a><a href="in-kind.html">In-kind donations</a><a href="joy-drive.html">JOY Drive</a><a href="get-involved.html">Volunteer &amp; events</a></div></li><li><a href="contact.html">Contact</a></li></ul>
     <div class="nav-cta">
       <a class="help" href="tel:+18028647467">(802) 864-7467</a>
@@ -37,7 +37,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
   </div>
 </header>
 <div class="mobile-menu" id="mm" aria-hidden="true">
-  <div class="top"><a href="index.html" class="logo">Lund</a><button class="burger close" id="mmClose" aria-label="Close menu"><span></span><span></span></button></div>
+  <div class="top"><a href="index.html" class="logo" aria-label="Lund home"><img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" decoding="async"></a><button class="burger close" id="mmClose" aria-label="Close menu"><span></span><span></span></button></div>
   <nav><a class="mm-big" href="adoption.html">Adoption</a><a class="mm-big" href="family-services.html">Child &amp; Family Services</a><a class="mm-big" href="treatment.html">Treatment</a><a class="mm-small" href="pregnant.html">Pregnant and need help?</a><a class="mm-small" href="parents.html">Parents seeking help</a><a class="mm-small" href="adoption.html">Looking to adopt?</a><a class="mm-small" href="family-resources.html">Family resources</a><a class="mm-small" href="about.html">Mission &amp; history</a><a class="mm-small" href="leadership.html">Leadership</a><a class="mm-small" href="news.html">News</a><a class="mm-small" href="careers.html">Careers</a><a class="mm-small" href="give.html">Ways to give</a><a class="mm-small" href="in-kind.html">In-kind donations</a><a class="mm-small" href="joy-drive.html">JOY Drive</a><a class="mm-small" href="get-involved.html">Volunteer &amp; events</a><a class="mm-big" href="contact.html">Contact</a></nav>
   <div class="mm-foot"><a class="btn btn-primary" href="https://lundvt.org/give/">Donate now <span class="arr">→</span></a><a class="mm-phone" href="tel:+18028647467">(802) 864-7467</a></div>
 </div>
@@ -46,10 +46,8 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
 <!-- HERO -->
 <section class="hero">
   <div class="hero-media">
-    <video id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/img/hero-lake.png">
-      <source src="assets/video/hero.mp4" type="video/mp4">
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103434_62c89bd7-5993-4455-8a0f-8d0e58c00fb3.mp4" type="video/mp4">
-    </video>
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-lake.webp" data-src="assets/video/hero.mp4" data-src-m="assets/video/hero-m.mp4" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103434_62c89bd7-5993-4455-8a0f-8d0e58c00fb3.mp4"></video>
+    <script>(function(){var v=document.getElementById('heroVideo'),c=navigator.connection;if(!v||(c&&c.saveData))return;var m=matchMedia('(max-width:760px)').matches;v.src=m?v.dataset.srcM:v.dataset.src;v.addEventListener('error',function(){if(v.dataset.cdn&&v.src.indexOf(v.dataset.cdn)<0)v.src=v.dataset.cdn},{once:true});v.play().catch(function(){})})();</script>
   </div>
   <div class="wrap hero-inner">
     <a class="pill" href="#story"><b>135 years</b> Helping Vermont families since 1890 →</a>
@@ -64,9 +62,9 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       </div>
       <div class="proof">
         <div class="avs">
-          <span><img src="assets/img/nursery.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_dc30c588-6bf1-4d6f-b6f9-0fb119087cf8.png" alt="" loading="lazy" decoding="async"></span>
-          <span><img src="assets/img/classroom.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="" loading="lazy" decoding="async"></span>
-          <span><img src="assets/img/residential.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b9e2f1cb-ca57-41cb-a826-e2c2ea2eaccb.png" alt="" loading="lazy" decoding="async"></span>
+          <span><img src="assets/img/nursery.webp" srcset="assets/img/nursery-m.webp 760w, assets/img/nursery.webp 1600w" sizes="40px" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_dc30c588-6bf1-4d6f-b6f9-0fb119087cf8.png" alt="" loading="lazy" decoding="async"></span>
+          <span><img src="assets/img/classroom.webp" srcset="assets/img/classroom-m.webp 760w, assets/img/classroom.webp 1600w" sizes="40px" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="" loading="lazy" decoding="async"></span>
+          <span><img src="assets/img/residential.webp" srcset="assets/img/residential-m.webp 760w, assets/img/residential.webp 1600w" sizes="40px" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b9e2f1cb-ca57-41cb-a826-e2c2ea2eaccb.png" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div><strong>About 5,400 Vermonters</strong><br>supported by Lund every year</div>
       </div>
@@ -86,8 +84,8 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
 <!-- STORY: scroll-scrubbed film -->
 <section class="story" id="story">
   <div class="story-stage">
-    <img class="poster" src="assets/img/farmhouse.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_7795b0d2-f046-4cda-9f87-59aab9c34fb1.png" alt="">
-    <video id="storyVideo" muted playsinline preload="auto"><source src="assets/video/story.mp4" type="video/mp4"><source src="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103456_796cb3d8-de1b-4a72-ac46-aaeb12f9d7b4.mp4" type="video/mp4"></video>
+    <img class="poster" src="assets/img/farmhouse.webp" srcset="assets/img/farmhouse-m.webp 760w, assets/img/farmhouse.webp 1600w" sizes="100vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_7795b0d2-f046-4cda-9f87-59aab9c34fb1.png" alt="" decoding="async">
+    <video id="storyVideo" muted playsinline preload="none" data-src="assets/video/story.mp4" data-src-m="assets/video/story-m.mp4" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103456_796cb3d8-de1b-4a72-ac46-aaeb12f9d7b4.mp4"></video>
     <div class="beats">
       <div class="beat" data-beat="0">
         <div class="k">Chapter one</div>
@@ -126,15 +124,15 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     </div>
     <div class="grid" id="helpGrid">
       <a class="card wide rv" data-c="need" href="pregnant.html">
-        <div class="media"><img loading="lazy" src="assets/img/nursery.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_dc30c588-6bf1-4d6f-b6f9-0fb119087cf8.png" alt="A quiet nursery corner with a rocking chair and a hand-knit blanket"></div>
+        <div class="media"><img src="assets/img/nursery.webp" srcset="assets/img/nursery-m.webp 760w, assets/img/nursery.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_dc30c588-6bf1-4d6f-b6f9-0fb119087cf8.png" alt="A quiet nursery corner with a rocking chair and a hand-knit blanket" loading="lazy" decoding="async"></div>
         <div class="body"><span class="tag prem">Confidential</span><h3>Pregnant and need help?</h3><p>Nonjudgmental options counseling for you and the people who support you, plus treatment, education and adoption services. Making a decision about your pregnancy doesn't have to be scary.</p><span class="go">Talk with someone <span class="arr">→</span></span></div>
       </a>
       <a class="card rv" data-c="need" href="parents.html">
-        <div class="media"><img loading="lazy" src="assets/img/classroom.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="A bright early childhood classroom with wooden blocks"></div>
+        <div class="media"><img src="assets/img/classroom.webp" srcset="assets/img/classroom-m.webp 760w, assets/img/classroom.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="A bright early childhood classroom with wooden blocks" loading="lazy" decoding="async"></div>
         <div class="body"><span class="tag">Parents</span><h3>A parent seeking help?</h3><p>Parenting support, early education, home visits and treatment for the whole family.</p><span class="go">Find support <span class="arr">→</span></span></div>
       </a>
       <a class="card rv" data-c="adopt" href="adoption.html">
-        <div class="media"><img loading="lazy" src="assets/img/adoption-hands.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_ed852a19-1525-4f8b-a470-92473f499011.png" alt="An adult gently holding a small child's hand on a porch step"></div>
+        <div class="media"><img src="assets/img/adoption-hands.webp" srcset="assets/img/adoption-hands-m.webp 760w, assets/img/adoption-hands.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_ed852a19-1525-4f8b-a470-92473f499011.png" alt="An adult gently holding a small child's hand on a porch step" loading="lazy" decoding="async"></div>
         <div class="body"><span class="tag">Adoption</span><h3>Looking to adopt a child?</h3><p>Vermont's oldest and largest nonprofit adoption agency, with lifelong support.</p><span class="go">Begin your journey <span class="arr">→</span></span></div>
       </a>
       <a class="card text-only rv" data-c="adopt" href="https://dcf.vermont.gov/fsd/adopt" target="_blank" rel="noopener">
@@ -142,7 +140,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
         <div class="body"><span class="tag">Since 1890</span><h3>Adoptions made possible</h3><p>Every child is adoptable. Meet the Vermont children waiting for families through Project Family.</p><span class="go">View waiting children <span class="arr">→</span></span></div>
       </a>
       <a class="card rv" data-c="give" href="get-involved.html">
-        <div class="media"><img loading="lazy" src="assets/img/joy-gifts.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b91e581f-3554-404d-b032-b913685584e9.png" alt="Holiday gifts wrapped in kraft paper for the JOY Drive"></div>
+        <div class="media"><img src="assets/img/joy-gifts.webp" srcset="assets/img/joy-gifts-m.webp 760w, assets/img/joy-gifts.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b91e581f-3554-404d-b032-b913685584e9.png" alt="Holiday gifts wrapped in kraft paper for the JOY Drive" loading="lazy" decoding="async"></div>
         <div class="body"><span class="tag">Give</span><h3>Want to donate or volunteer?</h3><p>Give, volunteer, sort JOY Drive gifts, or join us at an event.</p><span class="go">Get involved <span class="arr">→</span></span></div>
       </a>
     </div>
@@ -158,7 +156,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
 
     <div class="progs">
       <article class="prog">
-        <div class="prog-media"><img class="px" loading="lazy" src="assets/img/adoption-hands.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_ed852a19-1525-4f8b-a470-92473f499011.png" alt="An adult holding a child's hand"><span class="badge">Adoption</span></div>
+        <div class="prog-media"><img class="px" src="assets/img/adoption-hands.webp" srcset="assets/img/adoption-hands-m.webp 760w, assets/img/adoption-hands.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_ed852a19-1525-4f8b-a470-92473f499011.png" alt="An adult holding a child's hand" loading="lazy" decoding="async"><span class="badge">Adoption</span></div>
         <div>
           <span class="num">01</span>
           <h3>Adoption</h3>
@@ -176,7 +174,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       </article>
 
       <article class="prog">
-        <div class="prog-media"><img class="px" loading="lazy" src="assets/img/classroom.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="An early childhood classroom"><span class="badge">Parent Child Center</span></div>
+        <div class="prog-media"><img class="px" src="assets/img/classroom.webp" srcset="assets/img/classroom-m.webp 760w, assets/img/classroom.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="An early childhood classroom" loading="lazy" decoding="async"><span class="badge">Parent Child Center</span></div>
         <div>
           <span class="num">02</span>
           <h3>Child &amp; Family Services</h3>
@@ -195,7 +193,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       </article>
 
       <article class="prog">
-        <div class="prog-media"><img class="px" loading="lazy" src="assets/img/residential.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b9e2f1cb-ca57-41cb-a826-e2c2ea2eaccb.png" alt="A calm, homely shared living room"><span class="badge">Now accepting referrals</span></div>
+        <div class="prog-media"><img class="px" src="assets/img/residential.webp" srcset="assets/img/residential-m.webp 760w, assets/img/residential.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b9e2f1cb-ca57-41cb-a826-e2c2ea2eaccb.png" alt="A calm, homely shared living room" loading="lazy" decoding="async"><span class="badge">Now accepting referrals</span></div>
         <div>
           <span class="num">03</span>
           <h3>Treatment</h3>
@@ -299,7 +297,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     </div>
     <div class="events">
       <div class="event-hero rv">
-        <img loading="lazy" src="assets/img/lake-event.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_666f3182-bdab-4421-9a55-606b04794fa3.png" alt="A lakeside terrace with string lights at golden hour">
+        <img src="assets/img/lake-event.webp" srcset="assets/img/lake-event-m.webp 760w, assets/img/lake-event.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_666f3182-bdab-4421-9a55-606b04794fa3.png" alt="A lakeside terrace with string lights at golden hour" loading="lazy" decoding="async">
         <div class="body">
           <span class="date">May 6, 2027 · Hula, 50 Lakeside Ave, Burlington</span>
           <h3>Lund by the Lake</h3>
@@ -337,11 +335,11 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     </div>
     <div class="give-band">
       <div class="band rv">
-        <img loading="lazy" src="assets/img/joy-gifts.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b91e581f-3554-404d-b032-b913685584e9.png" alt="Wrapped holiday gifts">
+        <img src="assets/img/joy-gifts.webp" srcset="assets/img/joy-gifts-m.webp 760w, assets/img/joy-gifts.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_b91e581f-3554-404d-b032-b913685584e9.png" alt="Wrapped holiday gifts" loading="lazy" decoding="async">
         <div class="body"><h4>Volunteer with us</h4><p>Be a respite provider, support Kids-A-Part Saturday visits, sort JOY Drive gifts, or join a playground clean-up.</p><a class="btn btn-ghost" href="mailto:volunteer@lundvt.org">volunteer@lundvt.org <span class="arr">→</span></a></div>
       </div>
       <div class="band rv">
-        <img loading="lazy" src="assets/img/classroom.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="An early childhood classroom">
+        <img src="assets/img/classroom.webp" srcset="assets/img/classroom-m.webp 760w, assets/img/classroom.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_555e9aae-c20a-4a5d-9d0d-21081b93c2a7.png" alt="An early childhood classroom" loading="lazy" decoding="async">
         <div class="body"><h4>Internships</h4><p>Academic-year and summer placements in social work, early childhood education, family support, adoption and nonprofit administration.</p><a class="btn btn-ghost" href="mailto:people@lundvt.org">people@lundvt.org <span class="arr">→</span></a></div>
       </div>
     </div>
@@ -366,14 +364,14 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       <a class="link" href="leadership.html">Full leadership &amp; board →</a>
     </div>
     <div class="leaders">
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/liz-gamache.png" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Liz-headshot.png" alt="Liz Gamache" loading="lazy" decoding="async"></div><div class="t"><b>Liz Gamache</b><span>President &amp; CEO</span></div></div>
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/emily-hecker.jpg" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Emily-Hecker-Headshot_Square-1-150x150.jpg" alt="Emily Hecker" loading="lazy" decoding="async"></div><div class="t"><b>Emily Hecker</b><span>Director of Advancement</span></div></div>
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/timothy-keefe.jpg" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Tim-Keefe-Headshot_square-150x150.jpg" alt="Timothy Keefe" loading="lazy" decoding="async"></div><div class="t"><b>Timothy Keefe</b><span>Chief Financial Officer</span></div></div>
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/kim-laroche.jpg" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Kim-Laroche-Headshot_square-150x150.jpg" alt="Kim Laroche" loading="lazy" decoding="async"></div><div class="t"><b>Kim Laroche</b><span>Director of Parent Child Center Services</span></div></div>
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/howie-leblanco.jpg" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Howie-LeBlanco-Headshot_square-scaled.jpg" alt="Howie LeBlanco" loading="lazy" decoding="async"></div><div class="t"><b>Howie LeBlanco</b><span>Director of People &amp; Culture</span></div></div>
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/yvonne-lockerby.jpg" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Yvonne-Lockerby-Headshot_square-scaled.jpg" alt="Yvonne Lockerby" loading="lazy" decoding="async"></div><div class="t"><b>Yvonne Lockerby</b><span>Chief Operations &amp; Compliance Officer</span></div></div>
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/karisa-thompson.jpg" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Karisa-Thompson-Headshot_square-1024x1024.jpg" alt="Karisa Thompson" loading="lazy" decoding="async"></div><div class="t"><b>Karisa Thompson</b><span>Director of Adoption</span></div></div>
-      <div class="leader rv"><div class="ph"><img src="assets/img/team/sam-rhoads.jpg" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Sam-Rhoads-Headshot_square-scaled.jpg" alt="Sam Rhoads" loading="lazy" decoding="async"></div><div class="t"><b>Sam Rhoads</b><span>Director of Clinical Treatment Services</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/liz-gamache.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Liz-headshot.png" alt="Liz Gamache" loading="lazy" decoding="async"></div><div class="t"><b>Liz Gamache</b><span>President &amp; CEO</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/emily-hecker.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Emily-Hecker-Headshot_Square-1-150x150.jpg" alt="Emily Hecker" loading="lazy" decoding="async"></div><div class="t"><b>Emily Hecker</b><span>Director of Advancement</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/timothy-keefe.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Tim-Keefe-Headshot_square-150x150.jpg" alt="Timothy Keefe" loading="lazy" decoding="async"></div><div class="t"><b>Timothy Keefe</b><span>Chief Financial Officer</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/kim-laroche.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Kim-Laroche-Headshot_square-150x150.jpg" alt="Kim Laroche" loading="lazy" decoding="async"></div><div class="t"><b>Kim Laroche</b><span>Director of Parent Child Center Services</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/howie-leblanco.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Howie-LeBlanco-Headshot_square-scaled.jpg" alt="Howie LeBlanco" loading="lazy" decoding="async"></div><div class="t"><b>Howie LeBlanco</b><span>Director of People &amp; Culture</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/yvonne-lockerby.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Yvonne-Lockerby-Headshot_square-scaled.jpg" alt="Yvonne Lockerby" loading="lazy" decoding="async"></div><div class="t"><b>Yvonne Lockerby</b><span>Chief Operations &amp; Compliance Officer</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/karisa-thompson.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Karisa-Thompson-Headshot_square-1024x1024.jpg" alt="Karisa Thompson" loading="lazy" decoding="async"></div><div class="t"><b>Karisa Thompson</b><span>Director of Adoption</span></div></div>
+      <div class="leader rv"><div class="ph"><img src="assets/img/team/sam-rhoads.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2026/07/Sam-Rhoads-Headshot_square-scaled.jpg" alt="Sam Rhoads" loading="lazy" decoding="async"></div><div class="t"><b>Sam Rhoads</b><span>Director of Clinical Treatment Services</span></div></div>
     </div>
     <p class="board rv"><b>Board of Trustees.</b> John Hollar, Chair · Karen Vastine, Vice Chair · Lucy Abair, Secretary · Meg O'Brien, Treasurer · Darren Springer, Immediate Past Chair · Adam Bunting · Paige Church · Hal Cohen · Louise Gibbs · Zachary Key · Valerie Nikel · Kimberlee Phelps · Hayden Pochop · Erin Regan · Emily Smith · Maribeth Spellman · Laura Taylor · Lisa Tiffin · Anna Walls · Chris Yager</p>
   </div>
@@ -404,7 +402,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
 <section id="contact">
   <div class="wrap">
     <div class="cta-final rv">
-      <img loading="lazy" src="assets/img/farmhouse.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_7795b0d2-f046-4cda-9f87-59aab9c34fb1.png" alt="">
+      <img src="assets/img/farmhouse.webp" srcset="assets/img/farmhouse-m.webp 760w, assets/img/farmhouse.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_7795b0d2-f046-4cda-9f87-59aab9c34fb1.png" alt="" loading="lazy" decoding="async">
       <span class="eyebrow">News &amp; updates</span>
       <h2 style="margin-top:18px">Join the <span class="serif it">Lund family.</span></h2>
       <p>Stories, events and new ways to help, delivered to your inbox.</p>
@@ -425,7 +423,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
   <div class="wrap">
     <div class="f-top">
       <div>
-        <a class="logo" href="index.html">Lund</a>
+        <a class="logo" href="index.html" aria-label="Lund home"><img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" loading="lazy" decoding="async"></a>
         <p>Strengthening families so children can thrive. Hope, opportunity and family, since 1890.</p>
         <div class="socials">
           <a href="https://www.facebook.com/LundVT/" target="_blank" rel="noopener">Facebook</a>
@@ -467,7 +465,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       <div><b>Write to us</b><a href="mailto:info@lundvt.org">info@lundvt.org</a><br>PO Box 4009, Burlington, VT 05406</div>
     </div>
     <div class="f-bottom">
-      <div class="uw"><img src="assets/img/united-way.png" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2024/11/uwnwvt_logo_white_letters.png" alt="United Way of Northwest Vermont" loading="lazy" decoding="async"><span>Proud partner of United Way of Northwest Vermont</span></div>
+      <div class="uw"><img src="assets/img/united-way.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2024/11/uwnwvt_logo_white_letters.png" alt="United Way of Northwest Vermont" loading="lazy" decoding="async"><span>Proud partner of United Way of Northwest Vermont</span></div>
       <div class="f-links">
         <a href="https://www.cigna.com/legal/compliance/machine-readable-files" target="_blank" rel="noopener">Transparency in Coverage</a>
         <a href="https://lundvt.org/privacypolicy/">Privacy Policy</a>
@@ -477,9 +475,9 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     <div class="mega-word" aria-hidden="true">Lund</div>
   </div>
 </footer>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

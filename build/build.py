@@ -10,22 +10,42 @@ ROOT = os.path.join(os.path.dirname(B), "site")
 os.makedirs(ROOT, exist_ok=True)
 
 # ---------- CSS / JS ----------
+def min_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{;,}])\s*', r'\1', css)
+    css = re.sub(r':\s+', ':', css)
+    return css.replace(';}', '}').strip()
+
+
 base = open(os.path.join(B, "base.css")).read().replace(".mega{", ".mega-word{")
 extra = open(os.path.join(B, "extra.css")).read()
 extra = extra.replace(".menu a{", ".nav .menu a{").replace(".menu a:hover{", ".nav .menu a:hover{")
 os.makedirs(os.path.join(ROOT, "assets/css"), exist_ok=True)
 os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-open(os.path.join(ROOT, "assets/css/site.css"), "w").write(base + extra)
+open(os.path.join(ROOT, "assets/css/site.css"), "w").write(min_css(base + extra))
 open(os.path.join(ROOT, "assets/js/site.js"), "w").write(open(os.path.join(B, "site.js")).read())
 
 # ---------- home ----------
 home = open(os.path.join(B, "home_main.html")).read()
-home = re.sub(r'src="assets/([\w-]+\.png)"', r'src="assets/img/\1"', home)
-home = home.replace('poster="assets/hero-lake.png"', 'poster="assets/img/hero-lake.png"')
-home = home.replace('src="assets/hero.mp4"', 'src="assets/video/hero.mp4"').replace('src="assets/story.mp4"', 'src="assets/video/story.mp4"')
+home = home.replace('poster="assets/hero-lake.png"', 'poster="assets/img/hero-lake.webp"')
 by_url = {v: k for k, v in IMAGES.items()}
 home = re.sub(r'<span style="background-image:url\(([^)]+)\)"></span>',
-              lambda m: f'<span>{img(by_url[m.group(1)])}</span>', home)
+              lambda m: f'<span>{img(by_url[m.group(1)], sizes="40px")}</span>', home)
+
+def _home_img(m):
+    tag = m.group(0)
+    name = m.group(1)
+    cls_m = re.search(r'class="([^"]*)"', tag)
+    alt_m = re.search(r'alt="([^"]*)"', tag)
+    cls = cls_m.group(1) if cls_m else ""
+    alt = alt_m.group(1) if alt_m else ""
+    lazy = cls != "poster"
+    sizes = "100vw" if cls == "poster" else "(max-width: 760px) 96vw, 50vw"
+    out = img(name, alt=alt, cls=cls, lazy=lazy, sizes=sizes)
+    return out.replace(' fetchpriority="high"', '') if cls == "poster" else out
+
+home = re.sub(r'<img\b[^>]*\bsrc="assets/([\w-]+\.png)"[^>]*>', _home_img, home)
 home = re.sub(r'<img loading="lazy" src="(https://lundvt\.org/wordpress/wp-content/uploads/[^"]+)" alt="([^"]*)">',
               lambda m: img(by_url[m.group(1)], m.group(2)) if m.group(1) in by_url else m.group(0), home)
 home = home.replace('<form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'Thank you ✓\'">',

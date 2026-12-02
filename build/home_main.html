@@ -2,10 +2,8 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-media">
-    <video id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/hero-lake.png">
-      <source src="assets/hero.mp4" type="video/mp4">
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103434_62c89bd7-5993-4455-8a0f-8d0e58c00fb3.mp4" type="video/mp4">
-    </video>
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-lake.png" data-src="assets/video/hero.mp4" data-src-m="assets/video/hero-m.mp4" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103434_62c89bd7-5993-4455-8a0f-8d0e58c00fb3.mp4"></video>
+    <script>(function(){var v=document.getElementById('heroVideo'),c=navigator.connection;if(!v||(c&&c.saveData))return;var m=matchMedia('(max-width:760px)').matches;v.src=m?v.dataset.srcM:v.dataset.src;v.addEventListener('error',function(){if(v.dataset.cdn&&v.src.indexOf(v.dataset.cdn)<0)v.src=v.dataset.cdn},{once:true});v.play().catch(function(){})})();</script>
   </div>
   <div class="wrap hero-inner">
     <a class="pill" href="#story"><b>135 years</b> Helping Vermont families since 1890 →</a>
@@ -43,7 +41,7 @@
 <section class="story" id="story">
   <div class="story-stage">
     <img class="poster" src="assets/farmhouse.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_7795b0d2-f046-4cda-9f87-59aab9c34fb1.png" alt="">
-    <video id="storyVideo" muted playsinline preload="auto"><source src="assets/story.mp4" type="video/mp4"><source src="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103456_796cb3d8-de1b-4a72-ac46-aaeb12f9d7b4.mp4" type="video/mp4"></video>
+    <video id="storyVideo" muted playsinline preload="none" data-src="assets/video/story.mp4" data-src-m="assets/video/story-m.mp4" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103456_796cb3d8-de1b-4a72-ac46-aaeb12f9d7b4.mp4"></video>
     <div class="beats">
       <div class="beat" data-beat="0">
         <div class="k">Chapter one</div>

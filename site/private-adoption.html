@@ -14,20 +14,20 @@
 <link rel="icon" href="https://lundvt.org/wordpress/wp-content/uploads/2015/09/cropped-favicon1-270x270.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/nursery.webp" imagesrcset="assets/img/nursery-m.webp 760w, assets/img/nursery.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js');
 /* Media loads from /assets first; if a file has not been downloaded yet it falls back to its hosted copy. */
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.cdn&&t.src.indexOf(t.dataset.cdn)<0){t.src=t.dataset.cdn}},true);
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.cdn&&t.src.indexOf(t.dataset.cdn)<0){t.removeAttribute('srcset');t.src=t.dataset.cdn}},true);
 </script>
 </head>
 <body class="inner" data-page="private-adoption">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="announce">Save the date: Lund by the Lake returns May 6, 2027 at Hula, Burlington.<a href="https://givebutter.com/lundbythelake" target="_blank" rel="noopener">RSVP and donate →</a></div>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Lund home">Lund <small>Since 1890</small></a>
+    <a href="index.html" class="logo" aria-label="Lund home"><img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" decoding="async"></a>
     <ul class="navlist"><li class="dd"><button class="ddbtn" aria-expanded="false">Get help<i></i></button><div class="menu"><a href="pregnant.html">Pregnant and need help?</a><a href="parents.html">Parents seeking help</a><a href="adoption.html">Looking to adopt?</a><a href="family-resources.html">Family resources</a></div></li><li class="dd"><button class="ddbtn" aria-expanded="false">Programs<i></i></button><div class="menu mega"><div class="mcol"><a class="mhead" href="adoption.html">Adoption <span class="arr">→</span></a><a href="private-adoption.html">Private Adoption</a><a href="older-child-adoption.html">Older Child Adoption</a><a href="options-counseling.html">Options Counseling</a><a href="ongoing-support.html">Ongoing Support</a><a href="discovering-your-roots.html">Discovering Your Roots</a></div><div class="mcol"><a class="mhead" href="family-services.html">Child &amp; Family Services <span class="arr">→</span></a><a href="early-education.html">Early Childhood Education</a><a href="home-visits.html">Home Visits</a><a href="kids-a-part.html">Kids-A-Part</a><a href="supervised-visitation.html">Supervised Visitation</a><a href="family-resources.html">Family Resources</a><a href="first-steps.html">First Steps</a></div><div class="mcol"><a class="mhead" href="treatment.html">Treatment <span class="arr">→</span></a><a href="residential.html">Residential Program</a><a href="outpatient.html">Outpatient Treatment</a><a href="regional-partnership.html">Regional Partnership Program</a></div></div></li><li class="dd"><button class="ddbtn" aria-expanded="false">About<i></i></button><div class="menu"><a href="about.html">Mission &amp; history</a><a href="leadership.html">Leadership</a><a href="news.html">News</a><a href="careers.html">Careers</a></div></li><li class="dd"><button class="ddbtn" aria-expanded="false">Give<i></i></button><div class="menu"><a href="give.html">Ways to give</a><a href="in-kind.html">In-kind donations</a><a href="joy-drive.html">JOY Drive</a><a href="get-involved.html">Volunteer &amp; events</a></div></li><li><a href="contact.html">Contact</a></li></ul>
     <div class="nav-cta">
       <a class="help" href="tel:+18028647467">(802) 864-7467</a>
@@ -37,14 +37,14 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
   </div>
 </header>
 <div class="mobile-menu" id="mm" aria-hidden="true">
-  <div class="top"><a href="index.html" class="logo">Lund</a><button class="burger close" id="mmClose" aria-label="Close menu"><span></span><span></span></button></div>
+  <div class="top"><a href="index.html" class="logo" aria-label="Lund home"><img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" decoding="async"></a><button class="burger close" id="mmClose" aria-label="Close menu"><span></span><span></span></button></div>
   <nav><a class="mm-big" href="adoption.html">Adoption</a><a class="mm-big" href="family-services.html">Child &amp; Family Services</a><a class="mm-big" href="treatment.html">Treatment</a><a class="mm-small" href="pregnant.html">Pregnant and need help?</a><a class="mm-small" href="parents.html">Parents seeking help</a><a class="mm-small" href="adoption.html">Looking to adopt?</a><a class="mm-small" href="family-resources.html">Family resources</a><a class="mm-small" href="about.html">Mission &amp; history</a><a class="mm-small" href="leadership.html">Leadership</a><a class="mm-small" href="news.html">News</a><a class="mm-small" href="careers.html">Careers</a><a class="mm-small" href="give.html">Ways to give</a><a class="mm-small" href="in-kind.html">In-kind donations</a><a class="mm-small" href="joy-drive.html">JOY Drive</a><a class="mm-small" href="get-involved.html">Volunteer &amp; events</a><a class="mm-big" href="contact.html">Contact</a></nav>
   <div class="mm-foot"><a class="btn btn-primary" href="https://lundvt.org/give/">Donate now <span class="arr">→</span></a><a class="mm-phone" href="tel:+18028647467">(802) 864-7467</a></div>
 </div>
 <main id="main">
 
 <section class="phero">
-  <div class="phero-media"><img src="assets/img/nursery.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_dc30c588-6bf1-4d6f-b6f9-0fb119087cf8.png" alt="" decoding="async"></div>
+  <div class="phero-media"><img src="assets/img/nursery.webp" srcset="assets/img/nursery-m.webp 760w, assets/img/nursery.webp 1600w" sizes="100vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_dc30c588-6bf1-4d6f-b6f9-0fb119087cf8.png" alt="" decoding="async" fetchpriority="high"></div>
   <div class="wrap phero-inner">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="adoption.html">Adoption</a><span>/</span><b>Private adoption</b></nav>
     <span class="eyebrow">Private adoption</span>
@@ -53,10 +53,10 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     <div class="ctas"><a class="btn btn-primary" href="tel:+18028647467">Call to request a meeting <span class="arr">→</span></a><a class="btn btn-ghost" href="options-counseling.html">Options counseling <span class="arr">→</span></a></div>
   </div>
 </section><section class="pad "><div class="wrap"><span class="eyebrow">The process</span><h2 class="sec rv">Six steps <span class="serif it">to family.</span></h2><p class="lede rv">Every family's timeline is different. Your social worker walks beside you the whole way.</p><div class="steps six"><div class="step rv"><div class="n">1</div><div><h4>Informational meeting</h4><p>Read the Informational Packet, then request the required meeting to ask questions and share your adoption goals.</p></div></div><div class="step rv"><div class="n">2</div><div><h4>Application &amp; homestudy</h4><p>An application, interviews and a home inspection review your background, relationships, lifestyle, parenting philosophy and home.</p></div></div><div class="step rv"><div class="n">3</div><div><h4>Family Book</h4><p>You create a book that is shared with people considering adoption for their child.</p></div></div><div class="step rv"><div class="n">4</div><div><h4>Waiting period</h4><p>Once approved, you join our group of waiting families, supported by an adoption social worker.</p></div></div><div class="step rv"><div class="n">5</div><div><h4>Placement</h4><p>Lund facilitates placements in Vermont and supports homestudied families working with agencies outside Vermont.</p></div></div><div class="step rv"><div class="n">6</div><div><h4>Post-placement &amp; finalization</h4><p>After relinquishment or termination of rights is certified and the child has lived with you for at least 6 months, the adoption can be finalized. Social workers make post-placement visits.</p></div></div></div></div></section><section class="pad tight"><div class="wrap"><div class="split">
-  <div class="split-media rv"><img class="px" src="assets/img/adoption-hands.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_ed852a19-1525-4f8b-a470-92473f499011.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="split-media rv"><img class="px" src="assets/img/adoption-hands.webp" srcset="assets/img/adoption-hands-m.webp 760w, assets/img/adoption-hands.webp 1600w" sizes="(max-width: 760px) 96vw, 50vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103309_ed852a19-1525-4f8b-a470-92473f499011.png" alt="" loading="lazy" decoding="async"></div>
   <div class="split-body rv"><span class="eyebrow">What adoptive families receive</span><h3 class="h3">Support at every stage</h3><ul class="checks c1"><li>Homestudy evaluation</li><li>Family Book preparation</li><li>Social worker support while you wait</li><li>Placement support</li><li>Post-placement visits</li><li>A finalization celebration</li><li>Lifelong post-permanence support</li></ul><p class="note">Placement fees follow a sliding scale based on income. Details are in the Informational Packet.</p><div class="ctas"><a class="btn btn-primary" href="tel:+18028647467">Request the packet <span class="arr">→</span></a></div></div>
 </div></div></section><section class="pad related"><div class="wrap"><span class="eyebrow">Keep exploring</span><div class="rel-links"><a href="adoption.html">Adoption overview <span class="arr">→</span></a><a href="private-adoption.html">Private Adoption <span class="arr">→</span></a><a href="older-child-adoption.html">Older Child Adoption <span class="arr">→</span></a><a href="options-counseling.html">Options Counseling <span class="arr">→</span></a><a href="ongoing-support.html">Ongoing Support <span class="arr">→</span></a><a href="discovering-your-roots.html">Discovering Your Roots <span class="arr">→</span></a></div></div></section><section class="pad" style="padding-top:0"><div class="wrap"><div class="cta-final rv">
-  <img src="assets/img/farmhouse.png" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_7795b0d2-f046-4cda-9f87-59aab9c34fb1.png" alt="" loading="lazy" decoding="async">
+  <img src="assets/img/farmhouse.webp" srcset="assets/img/farmhouse-m.webp 760w, assets/img/farmhouse.webp 1600w" sizes="100vw" data-cdn="https://d8j0ntlcm91z4.cloudfront.net/user_3GRAXR48bBDDxLdKefeO7mdujTi/hf_20261202_103310_7795b0d2-f046-4cda-9f87-59aab9c34fb1.png" alt="" loading="lazy" decoding="async">
   <h2>Not sure where to start? <span class="serif it">Call us.</span></h2>
   <p>You do not need to know which program you need. Our team will listen and point you to the right person.</p>
   <div class="ctas center"><a class="btn btn-primary" href="tel:+18028647467">(802) 864-7467 <span class="arr">→</span></a><a class="btn btn-ghost" href="contact.html">Contact Lund <span class="arr">→</span></a></div>
@@ -67,7 +67,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
   <div class="wrap">
     <div class="f-top">
       <div>
-        <a class="logo" href="index.html">Lund</a>
+        <a class="logo" href="index.html" aria-label="Lund home"><img class="logo-img" src="assets/img/lund-logo.webp" alt="Lund — Hope, Opportunity, Family" width="307" height="152" loading="lazy" decoding="async"></a>
         <p>Strengthening families so children can thrive. Hope, opportunity and family, since 1890.</p>
         <div class="socials">
           <a href="https://www.facebook.com/LundVT/" target="_blank" rel="noopener">Facebook</a>
@@ -109,7 +109,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       <div><b>Write to us</b><a href="mailto:info@lundvt.org">info@lundvt.org</a><br>PO Box 4009, Burlington, VT 05406</div>
     </div>
     <div class="f-bottom">
-      <div class="uw"><img src="assets/img/united-way.png" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2024/11/uwnwvt_logo_white_letters.png" alt="United Way of Northwest Vermont" loading="lazy" decoding="async"><span>Proud partner of United Way of Northwest Vermont</span></div>
+      <div class="uw"><img src="assets/img/united-way.webp" data-cdn="https://lundvt.org/wordpress/wp-content/uploads/2024/11/uwnwvt_logo_white_letters.png" alt="United Way of Northwest Vermont" loading="lazy" decoding="async"><span>Proud partner of United Way of Northwest Vermont</span></div>
       <div class="f-links">
         <a href="https://www.cigna.com/legal/compliance/machine-readable-files" target="_blank" rel="noopener">Transparency in Coverage</a>
         <a href="https://lundvt.org/privacypolicy/">Privacy Policy</a>
@@ -119,9 +119,9 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     <div class="mega-word" aria-hidden="true">Lund</div>
   </div>
 </footer>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
